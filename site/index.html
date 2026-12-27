@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little London</title>
+<meta name="description" content="The real London, Ontario, in bricks. It builds itself where you walk.">
+<meta name="theme-color" content="#bcdcec">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="intro">
+<canvas id="city" tabindex="0" aria-label="A brick model of London, Ontario. Use the arrow keys to walk, E to open the building ahead, B for the bus and M for the map."></canvas>
+
+<main id="intro">
+  <h1>Little London</h1>
+  <p>The real London, Ontario, in bricks. It builds itself where you walk.</p>
+  <button id="go">Start walking</button>
+  <p class="fact" id="state"><span id="whole">116,042</span> buildings, <span id="total">4.7 million</span> pieces.</p>
+</main>
+
+<div id="hud">
+  <p id="street"></p>
+  <dl><div><dt>Buildings up</dt><dd id="built">0</dd></div><div><dt>Pieces used</dt><dd id="used">0</dd></div></dl>
+  <nav aria-label="City">
+    <button id="bus">Take the bus</button>
+    <button id="map">Map</button>
+    <button id="sound" aria-pressed="false">Mute</button>
+  </nav>
+  <p id="help"><span class="keys">Arrow keys or WASD to walk, Shift to run, drag to look around.</span> Press any building to see its pieces.</p>
+</div>
+<p id="say" role="status"></p>
+<div id="pad" aria-hidden="true"><i></i></div>
+<section id="kit" aria-label="Building kit" hidden></section>
+
+<dialog id="atlas" aria-labelledby="atlas-title">
+  <header><h2 id="atlas-title">Where to?</h2><button class="quiet" id="shut">Close</button></header>
+  <form id="search"><label for="query">Find a place</label><div><input id="query" list="names" autocomplete="off" placeholder="Weldon Library"><button>Go</button></div><datalist id="names"></datalist><p id="found" role="status"></p></form>
+  <canvas id="sheet" aria-label="Map of London. Press a spot to go there."></canvas>
+  <footer><p>Green is what you have built. Map data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Building heights are mostly estimates. Not connected with the LEGO Group.</p><button class="quiet" id="clear">Take it all apart</button></footer>
+</dialog>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="city.js"></script>
+</body>
+</html>
